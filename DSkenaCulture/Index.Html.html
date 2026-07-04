@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KulturSkena Co. | Underground Outerwear & Streetwear</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Analytics Dummy Script -->
+    <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+        ga('create', 'UA-SKENA-01', 'auto');
+        ga('send', 'pageview');
+    </script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Kultur<span>Skena</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#catalog">Drop Katalog</a></li>
+                <li><a href="#checkout">Checkout</a></li>
+            </ul>
+            <div class="cart-icon-container" onclick="toggleCartModal()">
+                <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">NEW DROP / VOL. 04</span>
+            <h1>NOT JUST APPAREL, IT'S A STATEMENT.</h1>
+            <p>Jaket oversized, varsity, dan work jacket eksperimental untuk melengkapi seragam gig & kopi senjamu.</p>
+            <a href="#catalog" class="btn-primary">AMBIL DROP-AN SEKARANG</a>
+        </div>
+    </header>
+
+    <!-- CATALOG SECTION -->
+    <main id="catalog" class="container">
+        <h2 class="section-title">Katalog Koleksi</h2>
+        
+        <!-- Filter & Search -->
+        <div class="filter-container">
+            <input type="text" id="search-input" placeholder="Cari jaket/artikel...">
+            <select id="category-filter">
+                <option value="all">Semua Artikel</option>
+                <option value="workwear">Work Jacket</option>
+                <option value="varsity">Varsity & Bomber</option>
+                <option value="parka">Parka & Vintage</option>
+            </select>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="product-grid" class="product-grid">
+            <!-- Disuntik via JavaScript -->
+        </div>
+    </main>
+
+    <!-- CART MODAL -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleCartModal()">&times;</span>
+            <h2>Tas Belanja Anda</h2>
+            <div id="cart-items-container">
+                <!-- Disuntik via JavaScript -->
+            </div>
+            <div class="cart-summary">
+                <h3>Total: <span id="cart-total">Rp 0</span></h3>
+                <a href="#checkout" class="btn-primary" onclick="toggleCartModal()">Lanjut ke Payment</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content detail-modal-content">
+            <span class="close-btn" onclick="toggleDetailModal()">&times;</span>
+            <div id="detail-modal-body">
+                <!-- Disuntik via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT SECTION -->
+    <section id="checkout" class="container checkout-section">
+        <h2 class="section-title">Formulir Checkout</h2>
+        <div class="checkout-container">
+            <form id="checkout-form" onsubmit="handleCheckout(event)">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="kamu@skenamail.com">
+                </div>
+                <div class="form-group">
+                    <label for="address">Alamat Lengkap Pengiriman</label>
+                    <textarea id="address" rows="3" required placeholder="Jl. Senopati No. 42, Jakarta Selatan"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="payment">Gateway Pembayaran (Simulasi Midtrans)</label>
+                    <select id="payment" required>
+                        <option value="qris">QRIS / GoPay (Otomatis)</option>
+                        <option value="bca">BCA Virtual Account</option>
+                        <option value="mandiri">Mandiri Bill Payment</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">SELESAIKAN PEMBAYARAN</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h3>KulturSkena Co.</h3>
+                <p>Menyediakan seragam subkultur urban sejak kemarin sore dengan kualitas seumur hidup.</p>
+            </div>
+            <div>
+                <h3>Navigasi</h3>
+                <p><a href="#hero">Home</a> | <a href="#catalog">Katalog</a> | <a href="#checkout">Checkout</a></p>
+            </div>
+            <div>
+                <h3>Kontak & Markas</h3>
+                <p>Bandung, Indonesia<br>support@kulturskena.com</p>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 KulturSkena Co. Dirancang dengan distorsi maksimal.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
